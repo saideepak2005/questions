@@ -1,0 +1,26 @@
+<h2>User Profile</h2>
+
+<label>Name:</label>
+<input [(ngModel)]="user.name">
+
+<br><br>
+
+<label>Email:</label>
+<input [(ngModel)]="user.email">
+
+<br><br>
+
+<label>Phone:</label>
+<input [(ngModel)]="user.phone">
+
+<br><br>
+
+<button (click)="updateProfile()">Update</button>
+
+<hr>
+
+<h3>Live Preview</h3>
+
+<p>Name: {{user.name}}</p>
+<p>Email: {{user.email}}</p>
+<p>Phone: {{user.phone}}</p>

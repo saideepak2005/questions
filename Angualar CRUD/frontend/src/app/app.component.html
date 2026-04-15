@@ -1,0 +1,23 @@
+<h2>User CRUD</h2>
+
+<input [(ngModel)]="user.name" placeholder="Name">
+<input [(ngModel)]="user.email" placeholder="Email">
+<input [(ngModel)]="user.phone" placeholder="Phone">
+
+<br><br>
+
+<button (click)="addUser()">Add</button>
+
+<hr>
+
+<h3>User List</h3>
+
+<ul>
+  <li *ngFor="let u of users">
+    {{u.name}} - {{u.email}} - {{u.phone}}
+
+    <button (click)="editUser(u)">Edit</button>
+    <button (click)="updateUser(u._id)">Update</button>
+    <button (click)="deleteUser(u._id)">Delete</button>
+  </li>
+</ul>
