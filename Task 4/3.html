@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Forecast</title>
+</head>
+<body>
+
+<h2>Weather Forecast</h2>
+
+<input type="text" id="city" placeholder="Enter city">
+<button onclick="getForecast()">Get Forecast</button>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Temperature (°C)</th>
+        </tr>
+    </thead>
+    <tbody id="forecastTable"></tbody>
+</table>
+
+<script>
+function getForecast() {
+    const city = document.getElementById("city").value;
+    const apiKey = "bd5e378503939ddaee76f12ad7a97608"; // Replace with your OpenWeatherMap API key
+    const url = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apiKey}&units=metric`;
+
+    fetch(url)
+        .then(res => res.json())
+        .then(data => {
+
+            let output = "";
+
+            // Loop through first 10 records (or all)
+            data.list.forEach(item => {
+                output += `
+                    <tr>
+                        <td>${item.dt_txt}</td>
+                        <td>${item.main.temp}</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById("forecastTable").innerHTML = output;
+        })
+        .catch(err => console.log(err));
+}
+</script>
+
+</body>
+</html>
